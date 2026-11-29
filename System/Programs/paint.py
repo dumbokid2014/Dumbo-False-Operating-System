@@ -4,6 +4,7 @@ from System.Classes.window import Window as Class
 class Window(Class):
     def __init__(self, screen, user):
         Class.__init__(self, screen, width=430, height=400, title='DumboPaint V1.0')
+
         self.active = True
         self.closebutton.bind('<Button-1>', lambda event: self.__setattr__('active', False))
 
@@ -27,13 +28,31 @@ class Window(Class):
         ]
 
         self.color = 7
+        self.size = 2
 
-        self.colorframes = [tk.Frame(self.pallette, width=20, height=20, bg=self.colors[i]) for i in range(10)]
+        self.colorframes = [ tk.Frame(self.pallette, width=20, height=20, bg=self.colors[i]) for i in range(10) ]
 
         for (i, frame) in enumerate(self.colorframes):
             frame.place(relx=0.5, y=i*30+10, anchor='n')
             frame.bind('<Button-1>', lambda event, i=i: self.__setattr__('color', i))
             continue
+
+        self.clearbutton = tk.Button(self.pallette, text='C', command=lambda: self.canvas.delete('all'))
+        self.clearbutton.place(relx=0.5, y=320, width=20, height=20, anchor='n')
+
+        self.sizelabel = tk.Label(self.pallette, text='S')
+        self.sizelabel.place(relx=0.5, y=350, anchor='n')
+
+        self.sizeslider = tk.Scale(
+            self.pallette,
+            from_=1,
+            to=20,
+            orient='vertical',
+            command=lambda value: self.__setattr__('size', int(value))
+        )
+
+        self.sizeslider.set(2)
+        self.sizeslider.place(relx=0.5, y=370, height=80, anchor='n')
 
         self.loop()
         return
@@ -42,13 +61,14 @@ class Window(Class):
         self.mousedown = True
 
         self.canvas.create_oval(
-            event.x-2,
-            event.y-2,
-            event.x+2,
-            event.y+2,
+            event.x-self.size,
+            event.y-self.size,
+            event.x+self.size,
+            event.y+self.size,
             fill=self.colors[self.color],
             outline=self.colors[self.color]
         )
+
         return
 
     def button1r(self, event):
@@ -63,13 +83,15 @@ class Window(Class):
     def loop(self):
         if (self.mousedown):
             self.canvas.create_oval(
-                self.mousex-2,
-                self.mousey-2,
-                self.mousex+2,
-                self.mousey+2,
+                self.mousex-self.size,
+                self.mousey-self.size,
+                self.mousex+self.size,
+                self.mousey+self.size,
                 fill=self.colors[self.color],
                 outline=self.colors[self.color]
             )
 
-        if (self.active): self.after(int(1000 / 60), self.loop)
+        if (self.active):
+            self.after(int(1000 / 60), self.loop)
+
         return

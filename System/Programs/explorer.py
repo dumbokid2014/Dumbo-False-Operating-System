@@ -28,10 +28,7 @@ class Window(Class):
             items.append('..')
         except:
             file = path[path.rfind('/')+1:]
-            if (file.endswith('.py')):
-                print(path)
-                import_module(path.strip('.py')).Window(screen, user)
-            else: self.load(path=ppath, reditem=file)
+            self.load(path=ppath, reditem=file)
             return
 
         for (i, item) in enumerate(items):

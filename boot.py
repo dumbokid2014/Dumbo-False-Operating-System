@@ -2,7 +2,10 @@ import tkinter as tk
 from System.main import boot, main
 
 import sys
+from pathlib import Path
+import os
 sys.dont_write_bytecode = True
+os.chdir(Path(__file__).resolve().parent)
 
 win = tk.Tk()
 win.title('Dumbo Fake Operating System | Version 1.0')
